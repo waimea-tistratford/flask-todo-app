@@ -15,24 +15,25 @@
 #     SEED_DATA = "INSERT INTO name (...)" or None
 #----------------------------------------------------------------------------
 
-class CreatureTable:
+class TasksTable:
 
-    NAME = "creatures"
+    NAME = "tasks"
 
     SCHEMA = """
-        CREATE TABLE creatures (
-            id      INTEGER PRIMARY KEY AUTOINCREMENT,
-            species TEXT NOT NULL,
-            name    TEXT NOT NULL
-        )
+        CREATE TABLE tasks (
+            id          INTEGER PRIMARY KEY AUTOINCREMENT,
+            name        TEXT NOT NULL,
+            priority    INTEGER NOT NULL DEFAULT 3,
+            complete    BOOLEAN(INTEGER) NOT NULL DEFAULT 0
+        
     """
 
     SEED_DATA = """
-        INSERT INTO creatures (species, name)
+        INSERT INTO tasks (complete, priority, name)
         VALUES
-            ("Dragon",  "Pippa"),
-            ("Unicorn", "Barry"),
-            ("Vampire", "Helen")
+            ("0", "3",  "do dishes"),
+            ("0", "5",  "take chicken out"),
+            ("1", "2",  "homework")
     """
 
 # Add more table classes here...
