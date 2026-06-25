@@ -15,7 +15,7 @@
 #     SEED_DATA = "INSERT INTO name (...)" or None
 #----------------------------------------------------------------------------
 
-class TasksTable:
+class TaskTable:
 
     NAME = "tasks"
 
@@ -24,8 +24,8 @@ class TasksTable:
             id          INTEGER PRIMARY KEY AUTOINCREMENT,
             name        TEXT NOT NULL,
             priority    INTEGER NOT NULL DEFAULT 3,
-            complete    BOOLEAN(INTEGER) NOT NULL DEFAULT 0
-        
+            complete    INTEGER NOT NULL DEFAULT 0
+        )
     """
 
     SEED_DATA = """
@@ -56,7 +56,7 @@ class TasksTable:
 #----------------------------------------------------------------------------
 
 TABLES = [
-    CreatureTable,
+    TaskTable,
     # Add more tables here...
 ]
 

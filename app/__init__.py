@@ -21,27 +21,19 @@ app = Flask(__name__)
 #===========================================================
 
 #-----------------------------------------------------------
-# Welcome page
+# Task list page - Show all the tasks
 #-----------------------------------------------------------
 @app.get("/")
-def show_welcome():
-    return render_template("pages/welcome.jinja")
-
-
-#-----------------------------------------------------------
-# Creature list page - Show all the creatures
-#-----------------------------------------------------------
-@app.get("/creatures")
-def show_all_creatures():
+def show_all_tasks():
     with connect_db() as db:
         sql = """
-            SELECT id, species, name
-            FROM creatures
+            SELECT id, complete, priority, name
+            FROM tasks
         """
         params = ()
-        creatures = db.execute(sql, params).fetchall()
+        tasks = db.execute(sql, params).fetchall()
 
-        return render_template("pages/creature_list.jinja", creatures=creatures)
+        return render_template("pages/tasks.jinja", tasks=tasks)
 
 
 #-----------------------------------------------------------
