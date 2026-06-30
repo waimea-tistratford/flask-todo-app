@@ -7,9 +7,62 @@
 
 {% block content %}
 
-    <h2>Tasks</h2>
+  <section class="tasks">
 
-    <p>tasks ...</p>
+    <h3>To Do</h3>
+      {% for task in tasks %}
+        {# <img src="/static/images/box.svg" alt="Empty Box" class="box"> #}
+        <div class="task incomplete">
+      
+          <span class="check">
+          {% if task.complete %}
+            🗹 
+          {% else %}
+            ☐ 
+          {% endif %}
+          </span>
+
+          <span class="priority">{{ task.priority }}</span> 
+          <span class="name">{{ task.name }}</span>
+
+        </div>
+ 
+      {% else %}
+
+        <p>No Tasks</p>
+
+      {% endfor %}
+  </section>    
+
+  <section class="tasks done">
+    <h3>completed</h3>
+
+      {% for task in tasks_done %}
+        {# <img src="/static/images/box.svg" alt="Empty Box" class="box"> #}
+        <div class="task complete">
+      
+          <span class="check">
+          {% if task.complete %}
+            🗹 
+          {% else %}
+            ☐ 
+          {% endif %}
+          </span>
+
+         <span class="priority">{{ task.priority }}</span> 
+          <span class="name">{{ task.name }}</span>
+
+        </div>
+ 
+      {% else %}
+
+        <p>No Tasks</p>
+
+      {% endfor %}
+  </section>
 
 {% endblock %}
+
+
+
 

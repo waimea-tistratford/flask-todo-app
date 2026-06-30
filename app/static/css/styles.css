@@ -4,21 +4,22 @@
 ===========================================================*/
 
 :root {
-    --text-col:         #244;
+    --text-col:         rgb(255, 255, 255);
 
-    --back-col:         #dff;
-    --back-col-dark:    #bdd;
+    --back-col-light:   rgb(40, 40, 40);
+    --back-col:         rgb(30, 30, 30);
+    --back-col-dark:    rgb(20, 20, 20);
 
-    --border-col:       #355;
+    --border-col:       rgb(0, 0, 0);
 
-    --accent-col:       #e43;
+    --accent-col:       rgb(255, 255, 255);
 }
 
 
 /* Overall Layout -----------------------------------------------*/
 
 html {
-    background-color: var(--back-col);
+    background-color: var(--back-col-dark);
     color: var(--text-col);
 
     font-family: system-ui, sans-serif;
@@ -44,6 +45,7 @@ body > header {
     gap: 1rem;
     align-items: center;
     padding: 1rem;
+    text-align: center;
 
     .logo {
         width: 2rem;
@@ -82,32 +84,51 @@ main > h2 {
 }
 
 
-/* Creature List --------------------------------------------------*/
+/* task List --------------------------------------------------*/
 
-#creatures {
-    display: grid;
-    gap: 2rem;
-    grid-template-columns: 1fr;
+.tasks {
+    max-width: 500px;
+    margin-inline: auto;
+    background-color: var(--back-col);
+    border-radius: 0.1rem;
+    padding: 1rem;
 
-    @media (width >= 500px) {
-        grid-template-columns: 1fr 1fr;
-    }
+    
+    .task {
+        padding: 0.25rem;
+        display: flex;
+        gap: 1rem;
+        margin: 0.1rem;
+        align-items: center;
 
-    @media (width >= 800px) {
-        grid-template-columns: 1fr 1fr 1fr;
-    }
+        font-size: 0.75rem;
 
-    .creature {
-        padding: 1rem;
-
-        background-color: var(--back-col-dark);
-        border: 2px solid var(--border-col);
-        border-radius: 0.5rem;
+        border-radius: 0.1rem;
 
         h3 {
             color: var(--accent-col);
+            font-size: 1rem;
         }
+
+        .check {
+            font-size: 1.25rem;
+        }
+        
+        &.complete {
+            opacity: 0.45;
+        }
+
+
     }
+
+    &.done {
+        margin-top: 1rem;
+    }
+
+
+    
 }
 
 
+
+/* task --------------------------------------------------*/

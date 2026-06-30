@@ -31,9 +31,9 @@ class TaskTable:
     SEED_DATA = """
         INSERT INTO tasks (complete, priority, name)
         VALUES
-            ("0", "3",  "do dishes"),
-            ("0", "5",  "take chicken out"),
-            ("1", "2",  "homework")
+            ("0", "3",  "do the dishes"),
+            ("0", "5",  "take chicken out of freezer"),
+            ("1", "2",  "finish homework")
     """
 
 # Add more table classes here...
